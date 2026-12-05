@@ -15,6 +15,14 @@ topology:
         - ip route add 10.0.2.0/24 via 10.0.1.1
         - ip route add 10.0.3.0/24 via 10.0.1.1
 
+    host1A:
+      kind: linux
+      image: alpine:3.22
+      exec:
+        - ip addr add 10.0.1.11/24 dev eth1
+        - ip route add 10.0.2.0/24 via 10.0.4.1 # on eth4
+        - ip route add 10.0.3.0/24 via 10.0.4.1 # on eth4
+
     host2:
       kind: linux
       image: alpine:3.22
@@ -30,6 +38,7 @@ topology:
         - ip addr add 10.0.1.1/24 dev eth1
         - ip addr add 10.0.2.1/24 dev eth2
         - ip addr add 10.0.3.1/24 dev eth3
+        - ip addr add 10.0.4.1/24 dev eth4
         - sysctl -w net.ipv4.ip_forward=1
 
     host3:
@@ -44,3 +53,4 @@ topology:
     - endpoints: ["host1:eth1", "router:eth1"]
     - endpoints: ["host2:eth1", "router:eth2"]
     - endpoints: ["host3:eth1", "router:eth3"]
+    - endpoints: ["host1A:eth1", "router:eth4"]
