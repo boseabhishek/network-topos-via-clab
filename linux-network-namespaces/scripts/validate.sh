@@ -49,13 +49,13 @@ else
 fi
 echo ""
 
-# Test 3: Check if host1 and host2 can ping each other (via router)
-echo "Test 3: host1 <-> host2 connectivity (via router)..."
-if docker exec clab-netns-basics-host1 ping -c 2 10.0.3.20 >/dev/null 2>&1; then
-    echo "  ✓ PASSED - host1 can ping host2 (10.0.3.20) via router"
+# Test 3: Check if host1 and host3 can ping each other (via router)
+echo "Test 3: host1 <-> host3 connectivity (via router)..."
+if docker exec clab-netns-basics-host1 ping -c 2 10.0.3.30 >/dev/null 2>&1; then
+    echo "  ✓ PASSED - host1 can ping host3 (10.0.3.30) via router"
     ((PASSED++))
 else
-    echo "  ✗ FAILED - host1 cannot ping host2"
+    echo "  ✗ FAILED - host1 cannot ping host3"
     ((FAILED++))
 fi
 echo ""
@@ -72,13 +72,13 @@ else
 fi
 echo ""
 
-# Test 5: Check if host1 can reach host3 (different subnet)
-echo "Test 5: host1 -> host3 connectivity (via router)..."
-if docker exec clab-netns-basics-host1 ping -c 2 10.0.2.10 >/dev/null 2>&1; then
-    echo "  ✓ PASSED - host1 can ping host3 (10.0.2.10) via router"
+# Test 5: Check if host1 and host2 can ping each other (via router)
+echo "Test 5: host1 -> host2 connectivity (via router)..."
+if docker exec clab-netns-basics-host1 ping -c 2 10.0.2.20 >/dev/null 2>&1; then
+    echo "  ✓ PASSED - host1 can ping host2 (10.0.2.20) via router"
     ((PASSED++))
 else
-    echo "  ✗ FAILED - host1 cannot ping host3 (check routing)"
+    echo "  ✗ FAILED - host1 cannot ping host2 (check routing)"
     ((FAILED++))
 fi
 echo ""

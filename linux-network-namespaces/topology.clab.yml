@@ -19,9 +19,9 @@ topology:
       kind: linux
       image: alpine:3.22
       exec:
-        - ip addr add 10.0.3.20/24 dev eth1
-        - ip route add 10.0.1.0/24 via 10.0.3.1
-        - ip route add 10.0.2.0/24 via 10.0.3.1
+        - ip addr add 10.0.2.20/24 dev eth1 # bind it's ip to eth1
+        - ip route add 10.0.1.0/24 via 10.0.2.1 # route into n/w 10.0.1.0/24 via 10.0.2.1(router on eth2)
+        - ip route add 10.0.3.0/24 via 10.0.2.1 # route into n/w 10.0.3.0/24 via 10.0.2.1(router on eth2)
 
     router:
       kind: linux
@@ -36,11 +36,11 @@ topology:
       kind: linux
       image: alpine:3.22
       exec:
-        - ip addr add 10.0.2.10/24 dev eth1
-        - ip route add 10.0.1.0/24 via 10.0.2.1
-        - ip route add 10.0.3.0/24 via 10.0.2.1
+        - ip addr add 10.0.3.30/24 dev eth1
+        - ip route add 10.0.1.0/24 via 10.0.3.1
+        - ip route add 10.0.2.0/24 via 10.0.3.1
 
   links:
     - endpoints: ["host1:eth1", "router:eth1"]
-    - endpoints: ["host2:eth1", "router:eth3"]
-    - endpoints: ["router:eth2", "host3:eth1"]
+    - endpoints: ["host2:eth1", "router:eth2"]
+    - endpoints: ["host3:eth1", "router:eth3"]
